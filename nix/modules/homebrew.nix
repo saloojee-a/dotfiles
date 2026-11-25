@@ -11,6 +11,7 @@
       "lima"
       "mas"
       "mole"
+      "opencode"
       "openssl@4"
       "vite-plus"
     ];

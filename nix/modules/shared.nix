@@ -10,7 +10,6 @@
     ./rust.nix
   ];
 
-  environment.etc."codex/config.toml".source = ../config/codex.toml;
   environment.shells = [pkgs.nushell];
 
   nixpkgs.overlays = [inputs.rust-overlay.overlays.default];

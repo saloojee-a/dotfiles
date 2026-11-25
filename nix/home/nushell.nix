@@ -91,20 +91,15 @@ in {
     $env.config.color_config = ($env.config.color_config | merge ('${builtins.toJSON theme}' | from json))
     $env.config.highlight_resolved_externals = true
 
-    # Keep Nu's path formatting; use blue for the path and muted slate for metadata.
-    # default_prompt and repository-prompt come from config.nu above.
+    # Use blue for the abbreviated path and muted slate for repository metadata.
     $env.PROMPT_COMMAND = {||
-      let directory = (do $default_prompt)
+      let directory = (directory-prompt)
       let repository = (repository-prompt)
       if (config use-colors) {
-        let path = ($directory
-          | str replace --all (ansi green_bold) (ansi {fg: '${colors.blue}'})
-          | str replace --all (ansi light_green_bold) (ansi {fg: '${colors.blue}'})
-          | str replace --all (ansi red_bold) (ansi {fg: '${colors.red}'})
-          | str replace --all (ansi light_red_bold) (ansi {fg: '${colors.red}'}))
-        $'($path)(ansi {fg: "${colors.dark5}"})($repository)(ansi reset)'
+        let path_color = if (is-admin) { '${colors.red}' } else { '${colors.blue}' }
+        $'(ansi {fg: $path_color})($directory)(ansi {fg: "${colors.dark5}"})($repository)(ansi reset)'
       } else {
-        $'($directory | ansi strip)($repository)'
+        $'($directory)($repository)'
       }
     }
 

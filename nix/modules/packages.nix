@@ -1,7 +1,6 @@
 {
   pkgs,
   piNix,
-  inputs,
   ...
 }: {
   # Shared by the macOS workstation and the headless NixOS VM.
@@ -16,12 +15,12 @@
     pkgs.neovim
     pkgs.nushell
     pkgs.openssh
+    pkgs.postgresql
     pkgs.ripgrep
     pkgs.stow
     pkgs.tree
     pkgs.superfile
     piNix.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # Version control, secrets, and containers
     pkgs.doppler

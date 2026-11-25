@@ -1,6 +1,21 @@
 $env.config.show_banner = false
 
-# Preserve Nu's built-in left prompt, adding compact repository status.
+# Abbreviate the path before adding terminal colors.
+def directory-prompt [] {
+    let path = match (try { $env.PWD | path relative-to $nu.home-dir }) {
+        null => $env.PWD
+        '' => '~'
+        $relative => (['~' $relative] | path join)
+    }
+    let separator = (char path_sep)
+    let parts = ($path | split row $separator)
+    $parts | drop 1
+        | each {|part| $part | str substring --grapheme-clusters 0..<1 }
+        | append ($parts | last)
+        | str join $separator
+}
+
+# Add compact repository status to the left prompt.
 def repository-prompt [] {
     # Prefer jj in colocated repositories. Snapshot once for current file status.
     let is_jj = (try {
@@ -55,9 +70,7 @@ def repository-prompt [] {
     $' [git ($branch)($dirty)($conflict)($divergence)]'
 }
 
-let default_prompt = $env.PROMPT_COMMAND
-$env.PROMPT_COMMAND = {|| $'((do $default_prompt))(repository-prompt)' }
-
 alias hd = hunk diff
 alias rebuild = sudo -i darwin-rebuild switch --flake ~/dotfiles/nix#mac
 alias v = nvim
+alias spf = superfile

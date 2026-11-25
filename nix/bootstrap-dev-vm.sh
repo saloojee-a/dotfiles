@@ -13,7 +13,7 @@ usage() {
     '' \
     'install:   DESTRUCTIVE; run as root in the NixOS minimal live ISO.' \
     'configure: run as your normal user in the installed guest.' \
-    'See nix/README.md. Both stages require an interactive console.'
+    'See the repository root README.md. Both stages require an interactive console.'
 }
 
 fail() {
