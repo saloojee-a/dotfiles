@@ -46,6 +46,10 @@ in {
     "opencode/AGENTS.md".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.pi/agent/AGENTS.md";
     "opencode/opencode.json".text = builtins.toJSON {
       "$schema" = "https://opencode.ai/config.json";
+      agents = {
+        plan.model = "opencode-go/kimi-k3.1-pro";
+        build.model = "opencode-go/deepseek-v4.1-flash";
+      };
       formatter = false;
       mcp.servers.superlogical = {
         type = "remote";
@@ -59,11 +63,19 @@ in {
         })
         blockedCommands;
     };
-    "opencode/cli.json".text = builtins.toJSON {
-      "$schema" = "https://opencode.ai/v2/cli.json";
-      theme.mode = "system";
-      highlights = false;
-      session.thinking = "hide";
+    # The opencode app rewrites this file in place when settings change, which
+    # replaces the home-manager symlink. Nix stays the source of truth here.
+    "opencode/cli.json" = {
+      text = builtins.toJSON {
+        "$schema" = "https://opencode.ai/v2/cli.json";
+        theme.name = "tokyonight";
+        theme.mode = "system";
+        highlights = false;
+        session.thinking = "hide";
+        session.sidebar = "hide";
+        tabs.mode = "off";
+      };
+      force = true;
     };
   };
 }

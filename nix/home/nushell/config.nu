@@ -74,3 +74,4 @@ alias hd = hunk diff
 alias rebuild = sudo -i darwin-rebuild switch --flake ~/dotfiles/nix#mac
 alias v = nvim
 alias spf = superfile
+alias oc = opencode

@@ -37,7 +37,6 @@
       "raycast"
       "sf-symbols"
       "slack"
-      "status-trio"
       "tailscale-app"
       "utm"
       "zoom"
@@ -53,7 +52,8 @@
     };
 
     onActivation = {
-      autoUpdate = true;
+      # nix-homebrew's placeholder update revisions are rejected by current Homebrew.
+      autoUpdate = false;
       cleanup = "zap";
       upgrade = true;
     };

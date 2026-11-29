@@ -6,7 +6,7 @@
     persistent-workspaces = ["1" "2" "3" "4" "5"];
 
     after-login-command = [];
-    after-startup-command = [];
+    after-startup-command = ["layout accordion"];
     start-at-login = true;
 
     enable-normalization-flatten-containers = true;

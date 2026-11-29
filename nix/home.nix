@@ -14,6 +14,8 @@
   home.username = username;
   home.homeDirectory = homeDirectory;
   home.stateVersion = "24.11";
+  # Rolling nixpkgs and Home Manager can briefly diverge at branch-off.
+  home.enableNixpkgsReleaseCheck = false;
   xdg.enable = true;
 
   # Adopt new defaults for stateVersion > 24.11
