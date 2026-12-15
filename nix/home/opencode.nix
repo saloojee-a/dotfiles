@@ -46,6 +46,7 @@ in {
     "opencode/AGENTS.md".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/.pi/agent/AGENTS.md";
     "opencode/opencode.json".text = builtins.toJSON {
       "$schema" = "https://opencode.ai/config.json";
+      default_agent = "plan";
       agents = {
         plan.model = "opencode-go/kimi-k3.1-pro";
         build.model = "opencode-go/deepseek-v4.1-flash";

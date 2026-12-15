@@ -52,8 +52,7 @@
     };
 
     onActivation = {
-      # nix-homebrew's placeholder update revisions are rejected by current Homebrew.
-      autoUpdate = false;
+      autoUpdate = true;
       cleanup = "zap";
       upgrade = true;
     };

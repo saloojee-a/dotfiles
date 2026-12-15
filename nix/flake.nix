@@ -83,6 +83,15 @@
             enable = true;
             enableRosetta = true;
             user = username;
+
+            # Homebrew >=7.0.17 requires valid revisions for update-report.
+            # Homebrew itself is Nix-managed, so before and after are identical.
+            extraEnv = let
+              brewRevision = inputs.nix-homebrew.inputs.brew-src.rev;
+            in {
+              HOMEBREW_UPDATE_BEFORE = brewRevision;
+              HOMEBREW_UPDATE_AFTER = brewRevision;
+            };
           };
         }
         home-manager.darwinModules.home-manager
